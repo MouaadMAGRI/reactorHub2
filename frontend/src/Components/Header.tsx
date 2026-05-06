@@ -14,6 +14,8 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
+  const isModerator = user?.role === 'ROLE_MODERATOR' || user?.role === 'ROLE_ADMIN';
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (search.trim()) navigate(`/search?q=${encodeURIComponent(search.trim())}`);
@@ -51,12 +53,14 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
           <Link to="/trending" className="nav-link">Trending</Link>
           {user ? (
             <>
-              <Link to="/upload" className="btn btn-primary upload-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-                Upload
-              </Link>
+              {isModerator && (
+                <Link to="/upload" className="btn btn-primary upload-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  Upload
+                </Link>
+              )}
               <div className="user-menu" ref={menuRef}>
                 <button className="avatar-btn" onClick={() => setMenuOpen(o => !o)}>
                   {user.username.charAt(0).toUpperCase()}
@@ -66,7 +70,7 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
                     <div className="dropdown-header">
                       <span className="dropdown-username">{user.username}</span>
                       <span className="tag" style={{ fontSize: '11px' }}>
-                        {user.role === 'ROLE_ADMIN' ? '⚡ Admin' : user.verified ? '✓ Verified' : 'User'}
+                        {user.role === 'ROLE_ADMIN' ? '⚡ Admin' : user.role === 'ROLE_MODERATOR' ? '📹 Moderator' : '✓ User'}
                       </span>
                     </div>
                     <div className="dropdown-divider"/>
@@ -74,10 +78,10 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                       My Channel
                     </Link>
-                    {(user.role === 'ROLE_ADMIN' || user.role === 'ROLE_MODERATOR') && (
+                    {isModerator && (
                       <Link to="/admin" className="dropdown-item admin-item" onClick={() => setMenuOpen(false)}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                        Admin Dashboard
+                        Dashboard
                       </Link>
                     )}
                     <div className="dropdown-divider"/>

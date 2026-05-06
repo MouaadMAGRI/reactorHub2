@@ -14,7 +14,7 @@ function Layout({ children }: { children: React.ReactNode }) {
       <Header user={user} onLogout={logout} />
       <div className="app-body">
         <aside className="app-sidebar">
-          <Navigation />
+          <Navigation user={user} />
         </aside>
         <main className="app-main">
           <div className="container">
@@ -29,6 +29,36 @@ function Layout({ children }: { children: React.ReactNode }) {
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
+}
+
+function ModeratorRoute({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, user } = useAuth();
+  const isModerator = user?.role === 'ROLE_MODERATOR' || user?.role === 'ROLE_ADMIN';
+  
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  if (!isModerator) {
+    return <Navigate to="/" replace />;
+  }
+  
+  return <>{children}</>;
+}
+
+function AdminRoute({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, user } = useAuth();
+  const isAdmin = user?.role === 'ROLE_ADMIN' || user?.role === 'ROLE_MODERATOR';
+  
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  if (!isAdmin) {
+    return <Navigate to="/" replace />;
+  }
+  
+  return <>{children}</>;
 }
 
 function App() {
@@ -59,14 +89,14 @@ function App() {
           <Layout><Home /></Layout>
         }/>
         <Route path="/upload" element={
-          <ProtectedRoute>
+          <ModeratorRoute>
             <Layout><Upload /></Layout>
-          </ProtectedRoute>
+          </ModeratorRoute>
         }/>
         <Route path="/admin" element={
-          <ProtectedRoute>
+          <AdminRoute>
             <Layout><AdminDashboard /></Layout>
-          </ProtectedRoute>
+          </AdminRoute>
         }/>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

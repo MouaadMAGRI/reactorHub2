@@ -2,20 +2,33 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10,10,11,0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(10,10,11,0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.3);
 }
 
 .header-inner {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
   height: 60px;
   display: flex;
   align-items: center;
   gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .header-inner {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 0 16px;
+  }
 }
 
 .header-logo {
@@ -49,11 +62,14 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 0 16px;
-  transition: border-color var(--fast);
+  transition: all var(--fast);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
 }
 
 .header-search:focus-within {
-  border-color: var(--border-strong);
+  border-color: var(--accent);
+  background: var(--bg-overlay);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2), 0 0 0 3px rgba(232,255,71,0.1);
 }
 
 .header-search svg { color: var(--text-muted); flex-shrink: 0; }
@@ -81,12 +97,19 @@
   font-size: 14px;
   color: var(--text-secondary);
   font-weight: 500;
-  transition: color var(--fast);
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
+  transition: all var(--fast);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
 }
 
-.nav-link:hover { color: var(--text-primary); }
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.04);
+}
+
+.nav-link:active {
+  background: rgba(255,255,255,0.08);
+}
 
 .upload-btn { font-size: 13px; padding: 8px 16px; }
 
@@ -98,6 +121,25 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
+  border: 2px solid var(--border);
+  transition: all var(--fast);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+}
+
+.avatar-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(232,255,71,0.15);
+}
+
+.avatar-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
   background: var(--accent);
   color: #0a0a0b;
   font-family: var(--font-display);

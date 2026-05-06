@@ -1,11 +1,13 @@
 .profile-banner {
-  height: 200px;
-  background: linear-gradient(135deg, var(--bg-elevated), var(--bg-overlay));
+  height: 220px;
+  background: linear-gradient(135deg, rgba(232,255,71,0.1), rgba(61,139,255,0.1));
   background-size: cover;
   background-position: center;
   border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .profile-banner__overlay {
@@ -25,20 +27,21 @@
 }
 
 .profile-avatar {
-  width: 96px;
-  height: 96px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
-  background: var(--bg-overlay);
+  background: linear-gradient(135deg, var(--accent-dim), var(--blue-dim));
   border: 4px solid var(--bg-base);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 32px;
+  font-size: 36px;
   color: var(--accent);
   overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(232,255,71,0.2);
 }
 
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -57,9 +60,10 @@
 }
 
 .profile-name {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
   color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .profile-username {
