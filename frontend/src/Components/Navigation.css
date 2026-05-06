@@ -1,4 +1,4 @@
-.navigation {
+.sidebar-nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -15,8 +15,9 @@
   font-size: 14px;
   font-weight: 500;
   transition: all var(--fast);
-  cursor: pointer;
+  text-decoration: none;
   border-left: 3px solid transparent;
+  cursor: pointer;
 }
 
 .nav-item:hover {
@@ -35,13 +36,6 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-}
-
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 8px;
 }
 
 .nav-divider {
