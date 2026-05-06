@@ -1,0 +1,21 @@
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.loading--full {
+  min-height: 60vh;
+}
+
+.loading__spinner {
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 700ms linear infinite;
+}
+
+.loading__spinner--sm { width: 18px; height: 18px; }
+.loading__spinner--md { width: 32px; height: 32px; }
+.loading__spinner--lg { width: 48px; height: 48px; border-width: 3px; }

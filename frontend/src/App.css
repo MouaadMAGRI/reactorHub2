@@ -1,0 +1,36 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  max-width: 100%;
+}
+
+.app-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.app-main .container {
+  padding: 0 28px;
+}
+
+@media (max-width: 768px) {
+  .app-sidebar { display: none; }
+  .app-main .container { padding: 0 16px; }
+}

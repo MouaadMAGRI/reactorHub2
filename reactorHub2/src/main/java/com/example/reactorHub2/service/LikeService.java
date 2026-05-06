@@ -1,0 +1,46 @@
+package com.example.reactorHub2.service;
+
+import com.example.reactorHub2.exception.ResourceNotFoundException;
+import com.example.reactorHub2.model.Like;
+import com.example.reactorHub2.model.User;
+import com.example.reactorHub2.model.Video;
+import com.example.reactorHub2.repository.LikeRepository;
+import com.example.reactorHub2.repository.UserRepository;
+import com.example.reactorHub2.repository.VideoRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Map;
+
+@Service
+@RequiredArgsConstructor
+public class LikeService {
+
+    private final LikeRepository likeRepository;
+    private final UserRepository userRepository;
+    private final VideoRepository videoRepository;
+
+    @Transactional
+    public Map<String, Object> toggleLike(Long videoId, String username) {
+        User user = userRepository.findByUsername(username)
+            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        Video video = videoRepository.findById(videoId)
+            .orElseThrow(() -> new ResourceNotFoundException("Video not found"));
+
+        boolean liked;
+        if (likeRepository.existsByUserIdAndVideoId(user.getId(), videoId)) {
+            likeRepository.deleteByUserIdAndVideoId(user.getId(), videoId);
+            video.setLikeCount(Math.max(0, video.getLikeCount() - 1));
+            liked = false;
+        } else {
+            Like like = Like.builder().user(user).video(video).build();
+            likeRepository.save(like);
+            video.setLikeCount(video.getLikeCount() + 1);
+            liked = true;
+        }
+
+        videoRepository.save(video);
+        return Map.of("liked", liked, "likeCount", video.getLikeCount());
+    }
+}
