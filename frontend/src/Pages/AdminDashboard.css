@@ -211,3 +211,174 @@
   color: var(--accent);
   border: 1px solid var(--border);
 }
+/* Filter buttons (Users tab) */
+.admin-filter-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+
+.admin-filter-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.admin-filter-btn--active {
+  background: var(--accent);
+  color: #0a0a0b;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(232,255,71,0.25);
+}
+
+/* Action buttons (Ban / Delete / Approve / Reject) */
+.admin-action-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+
+.admin-action-btn--danger {
+  background: rgba(255, 71, 87, 0.1);
+  color: var(--red);
+  border-color: rgba(255, 71, 87, 0.2);
+}
+
+.admin-action-btn--danger:hover {
+  background: rgba(255, 71, 87, 0.2);
+  box-shadow: 0 0 10px rgba(255, 71, 87, 0.25);
+}
+
+.admin-action-btn--success {
+  background: rgba(56, 161, 105, 0.1);
+  color: #38a169;
+  border-color: rgba(56, 161, 105, 0.2);
+}
+
+.admin-action-btn--success:hover {
+  background: rgba(56, 161, 105, 0.2);
+  box-shadow: 0 0 10px rgba(56, 161, 105, 0.25);
+}
+
+/* Empty states */
+.admin-empty {
+  text-align: center;
+  padding: 40px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+}
+
+/* Reactor queue */
+.reactor-queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.reactor-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all var(--normal);
+  box-shadow: var(--shadow-sm);
+}
+
+.reactor-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.reactor-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.reactor-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.reactor-detail {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.reactor-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Analytics layout */
+.analytics-summary {
+  margin-bottom: 20px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.analytics-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Improve table responsiveness */
+.admin-table {
+  overflow-x: auto;
+  display: block;
+}
+
+/* Better spacing inside tables */
+.admin-table th,
+.admin-table td {
+  white-space: nowrap;
+}
+
+/* Smooth animations */
+.admin-content {
+  animation: fadeUp 300ms var(--ease);
+}
+
+/* Optional: highlight rows on action hover */
+.admin-table tr:hover td {
+  background: var(--bg-elevated);
+}
+
+/* Improve badge consistency (optional override) */
+.admin-table span {
+  vertical-align: middle;
+}

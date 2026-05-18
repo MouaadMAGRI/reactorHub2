@@ -31,6 +31,18 @@ public class ReactorProfile {
     @Column(name = "specialty")
     private String specialty;
 
+    @Column(name = "streaming_experience", columnDefinition = "TEXT")
+    private String streamingExperience;
+
+    @Column(name = "equipment_details", columnDefinition = "TEXT")
+    private String equipmentDetails;
+
+    @Column(name = "portfolio_links", columnDefinition = "TEXT")
+    private String portfolioLinks;
+
+    @Column(name = "bio", columnDefinition = "TEXT")
+    private String bio;
+
     @Column(name = "social_links", columnDefinition = "TEXT")
     private String socialLinks;
 

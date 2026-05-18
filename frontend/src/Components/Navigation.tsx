@@ -7,7 +7,7 @@ interface NavigationProps {
 }
 
 export const Navigation = ({ user }: NavigationProps) => {
-  const isModerator = user?.role === 'ROLE_MODERATOR' || user?.role === 'ROLE_ADMIN';
+  const canUpload = user?.role === 'ROLE_MODERATOR' || user?.role === 'ROLE_ADMIN' || (user?.role === 'ROLE_REACTOR' && user?.verified);
 
   return (
     <nav className="sidebar-nav">
@@ -29,7 +29,7 @@ export const Navigation = ({ user }: NavigationProps) => {
         </svg>
         Subscriptions
       </NavLink>
-      {isModerator && (
+      {canUpload && (
         <>
           <div className="nav-divider" />
           <NavLink to="/upload" className={({ isActive }) => `nav-item ${isActive ? 'nav-item--active' : ''}`}>

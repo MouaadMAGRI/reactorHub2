@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Header, Navigation } from './components';
+import { Header, Navigation } from './Components';
 import {
   Home, Login, Register, VideoDetail,
-  UserProfile, AdminDashboard, Upload, SearchResults
-} from './pages';
-import { useAuth } from './hooks';
+  UserProfile, AdminDashboard, Upload, SearchResults, Subscriptions, Trending
+} from './Pages';
+import { useAuth } from './Hooks';
 import './App.css';
 
 function Layout({ children }: { children: React.ReactNode }) {
@@ -32,14 +32,13 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function ModeratorRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, user } = useAuth();
-  const isModerator = user?.role === 'ROLE_MODERATOR' || user?.role === 'ROLE_ADMIN';
+  const { isAuthenticated, canUpload } = useAuth();
   
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
   
-  if (!isModerator) {
+  if (!canUpload) {
     return <Navigate to="/" replace />;
   }
   
@@ -71,7 +70,7 @@ function App() {
           <Layout><Home /></Layout>
         }/>
         <Route path="/trending" element={
-          <Layout><Home /></Layout>
+          <Layout><Trending /></Layout>
         }/>
         <Route path="/watch/:id" element={
           <Layout><VideoDetail /></Layout>
@@ -86,7 +85,9 @@ function App() {
           <Layout><SearchResults /></Layout>
         }/>
         <Route path="/subscriptions" element={
-          <Layout><Home /></Layout>
+          <ProtectedRoute>
+            <Layout><Subscriptions /></Layout>
+          </ProtectedRoute>
         }/>
         <Route path="/upload" element={
           <ModeratorRoute>

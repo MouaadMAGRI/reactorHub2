@@ -1,5 +1,6 @@
 package com.example.reactorHub2.service;
 
+import com.example.reactorHub2.dto.PageResponse;
 import com.example.reactorHub2.dto.UserDTO;
 import com.example.reactorHub2.exception.ResourceNotFoundException;
 import com.example.reactorHub2.model.User;
@@ -7,10 +8,14 @@ import com.example.reactorHub2.model.UserProfile;
 import com.example.reactorHub2.repository.FollowRepository;
 import com.example.reactorHub2.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -41,6 +46,32 @@ public class UserService {
             : null;
 
         return toDTO(user, currentUserId);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<UserDTO> searchUsers(String query, int page, int size, String currentUsername) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<User> results = userRepository.searchUsers(normalizeSearchQuery(query), pageable);
+        return toPageResponse(results, currentUsername);
+    }
+
+    private PageResponse<UserDTO> toPageResponse(Page<User> users, String currentUsername) {
+        Long currentUserId = currentUsername != null
+            ? userRepository.findByUsername(currentUsername).map(User::getId).orElse(null)
+            : null;
+        PageResponse<UserDTO> response = new PageResponse<>();
+        response.setContent(users.stream().map(user -> toDTO(user, currentUserId)).collect(Collectors.toList()));
+        response.setPage(users.getNumber());
+        response.setSize(users.getSize());
+        response.setTotalElements(users.getTotalElements());
+        response.setTotalPages(users.getTotalPages());
+        response.setFirst(users.isFirst());
+        response.setLast(users.isLast());
+        return response;
+    }
+
+    private String normalizeSearchQuery(String query) {
+        return query == null ? "" : query.trim().replaceFirst("^[#@]", "");
     }
 
     @Transactional

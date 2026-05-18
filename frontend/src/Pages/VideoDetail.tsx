@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Video, Comment, PageResponse } from '../types';
 import { Loading, ErrorMessage, VideoCard } from '../Components';
 import apiClient from '../Services/apiClient';
-import { formatCount, timeAgo } from '../Utils/Constants';
+import { formatCount, timeAgo, resolveMediaUrl } from '../Utils/Constants';
 import { useAuth } from '../Hooks';
 import './VideoDetail.css';
 
@@ -17,6 +17,7 @@ export const VideoDetail = () => {
   const [error, setError] = useState<string | null>(null);
   const [commentText, setCommentText] = useState('');
   const [liking, setLiking] = useState(false);
+  const [videoLoadError, setVideoLoadError] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -64,16 +65,29 @@ export const VideoDetail = () => {
   if (loading) return <Loading fullPage />;
   if (error || !video) return <ErrorMessage message={error || 'Video not found'} />;
 
+  const videoSrc = resolveMediaUrl(video.videoUrl);
+  const posterSrc = resolveMediaUrl(video.thumbnailUrl);
+
   return (
     <div className="video-detail">
       <div className="video-detail__main">
         <div className="video-player">
-          <video
-            src={video.videoUrl}
-            controls
-            poster={video.thumbnailUrl}
-            className="video-player__video"
-          />
+          {videoSrc ? (
+            <video
+              src={videoSrc}
+              controls
+              playsInline
+              preload="metadata"
+              poster={posterSrc}
+              className="video-player__video"
+              onError={() => setVideoLoadError(true)}
+            />
+          ) : (
+            <div className="video-player__error">Video source is invalid or unavailable.</div>
+          )}
+          {videoLoadError && (
+            <div className="video-player__error">Unable to load this video. Please verify the URL or try a different source.</div>
+          )}
         </div>
 
         <div className="video-info">

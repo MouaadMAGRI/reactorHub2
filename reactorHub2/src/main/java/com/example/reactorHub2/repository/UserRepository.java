@@ -20,7 +20,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Page<User> findByBanned(boolean banned, Pageable pageable);
     Page<User> findByVerified(boolean verified, Pageable pageable);
 
-    @Query("SELECT u FROM User u WHERE u.username LIKE %:query% OR u.email LIKE %:query%")
+    @Query("SELECT DISTINCT u FROM User u LEFT JOIN u.profile p WHERE LOWER(u.username) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(u.email) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(p.displayName) LIKE LOWER(CONCAT('%', :query, '%'))")
     Page<User> searchUsers(String query, Pageable pageable);
 
     long countByRole(Role role);

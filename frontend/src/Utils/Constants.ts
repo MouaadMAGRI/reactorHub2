@@ -27,3 +27,15 @@ export const timeAgo = (dateStr: string): string => {
   if (diff < 31536000) return `${Math.floor(diff / 2592000)}mo ago`;
   return `${Math.floor(diff / 31536000)}y ago`;
 };
+
+export const resolveMediaUrl = (url?: string): string | undefined => {
+  if (!url) return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^\/\//.test(trimmed)) return `${window.location.protocol}${trimmed}`;
+  if (trimmed.startsWith('/')) {
+    return `${API_BASE_URL.replace(/\/+$/, '')}${trimmed}`;
+  }
+  return trimmed;
+};

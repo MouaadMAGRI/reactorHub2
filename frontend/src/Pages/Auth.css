@@ -149,3 +149,144 @@
 }
 
 .auth-footer a:hover { opacity: 0.8; }
+/* Wider card for register */
+.auth-card--wide {
+  max-width: 720px;
+}
+
+/* Section titles */
+.register-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 12px;
+  margin-bottom: 4px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+/* Toggle buttons (User / Reactor) */
+.register-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.register-toggle-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+
+.register-toggle-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.register-toggle-btn--active {
+  background: var(--accent);
+  color: #0a0a0b;
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(232,255,71,0.25);
+}
+
+/* Select + textarea (same style as inputs) */
+.field select,
+.field textarea {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: all var(--fast);
+  width: 100%;
+  resize: none;
+}
+
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--border-hover);
+}
+
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg-overlay);
+  box-shadow: 0 0 0 3px rgba(232,255,71,0.1);
+}
+
+.field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Multi-select */
+.multi-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.multi-tag {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+
+.multi-tag:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.multi-tag--active {
+  background: var(--accent);
+  color: #0a0a0b;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(232,255,71,0.25);
+}
+
+/* Notice box */
+.auth-notice {
+  background: rgba(232,255,71,0.05);
+  border: 1px solid rgba(232,255,71,0.15);
+  color: var(--text-secondary);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Improve spacing for long forms */
+.auth-form {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Optional scrollbar styling */
+.auth-form::-webkit-scrollbar {
+  width: 6px;
+}
+.auth-form::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}

@@ -66,12 +66,12 @@ public class JwtUtil {
     }
 
     private Claims extractAllClaims(String token) {
-        return Jwts.parserBuilder()
-            .setSigningKey(getSigningKey())
-            .build()
-            .parseClaimsJws(token)
-            .getBody();
-    }
+    return Jwts.parser()
+        .verifyWith((javax.crypto.SecretKey) getSigningKey())
+        .build()
+        .parseSignedClaims(token)
+        .getPayload();
+}
 
     public boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());

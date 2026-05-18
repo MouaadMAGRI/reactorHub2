@@ -17,6 +17,8 @@ public interface FollowRepository extends JpaRepository<Follow, Long> {
     boolean existsByFollowerIdAndFolloweeId(Long followerId, Long followeeId);
     long countByFolloweeId(Long followeeId);
     long countByFollowerId(Long followerId);
+    List<Follow> findByFolloweeId(Long followeeId);
+    List<Follow> findByFollowerId(Long followerId);
     Page<Follow> findByFolloweeId(Long followeeId, Pageable pageable);
     Page<Follow> findByFollowerId(Long followerId, Pageable pageable);
     void deleteByFollowerIdAndFolloweeId(Long followerId, Long followeeId);

@@ -1,5 +1,6 @@
 package com.example.reactorHub2.controller;
 
+import com.example.reactorHub2.dto.PageResponse;
 import com.example.reactorHub2.dto.UserDTO;
 import com.example.reactorHub2.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,16 @@ public class UserController {
     @GetMapping("/username/{username}")
     public ResponseEntity<UserDTO> getByUsername(@PathVariable String username, Principal principal) {
         return ResponseEntity.ok(userService.getUserByUsername(username, principal != null ? principal.getName() : null));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<PageResponse<UserDTO>> searchUsers(
+        @RequestParam String q,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "20") int size,
+        Principal principal
+    ) {
+        return ResponseEntity.ok(userService.searchUsers(q, page, size, principal != null ? principal.getName() : null));
     }
 
     @PutMapping("/me")

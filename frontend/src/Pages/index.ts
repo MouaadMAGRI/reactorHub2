@@ -6,3 +6,5 @@ export { UserProfile } from './UserProfile';
 export { AdminDashboard } from './AdminDashboard';
 export { Upload } from './Upload';
 export { SearchResults } from './SearchResults';
+export { Subscriptions } from './Subscriptions';
+export { Trending } from './Trending';

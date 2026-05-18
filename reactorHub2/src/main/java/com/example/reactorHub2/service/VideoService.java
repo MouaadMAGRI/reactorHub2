@@ -6,6 +6,7 @@ import com.example.reactorHub2.dto.VideoResponseDTO;
 import com.example.reactorHub2.exception.ResourceNotFoundException;
 import com.example.reactorHub2.model.User;
 import com.example.reactorHub2.model.Video;
+import com.example.reactorHub2.model.enums.Role;
 import com.example.reactorHub2.repository.LikeRepository;
 import com.example.reactorHub2.repository.UserRepository;
 import com.example.reactorHub2.repository.VideoRepository;
@@ -30,6 +31,11 @@ public class VideoService {
     public VideoResponseDTO createVideo(VideoDTO dto, String username) {
         User uploader = userRepository.findByUsername(username)
             .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        if (uploader.getRole() == Role.ROLE_USER ||
+            (uploader.getRole() == Role.ROLE_REACTOR && !uploader.isVerified())) {
+            throw new AccessDeniedException("Reactor accounts must be approved by an admin before uploading videos");
+        }
 
         Video video = Video.builder()
             .title(dto.getTitle())
@@ -72,7 +78,11 @@ public class VideoService {
     @Transactional(readOnly = true)
     public PageResponse<VideoResponseDTO> searchVideos(String query, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        return toPageResponse(videoRepository.searchVideos(query, pageable), null);
+        return toPageResponse(videoRepository.searchVideos(normalizeSearchQuery(query), pageable), null);
+    }
+
+    private String normalizeSearchQuery(String query) {
+        return query == null ? "" : query.trim().replaceFirst("^[#@]", "");
     }
 
     @Transactional(readOnly = true)
@@ -85,6 +95,12 @@ public class VideoService {
     public PageResponse<VideoResponseDTO> getUserVideos(Long userId, int page, int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
         return toPageResponse(videoRepository.findByUploaderIdAndDeletedFalse(userId, pageable), null);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<VideoResponseDTO> getSubscriptionVideos(Long userId, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
+        return toPageResponse(videoRepository.findVideosFromFollowing(userId, pageable), userId);
     }
 
     @Transactional
@@ -118,7 +134,7 @@ public class VideoService {
         videoRepository.save(video);
     }
 
-    private VideoResponseDTO toResponseDTO(Video video, Long currentUserId) {
+    public VideoResponseDTO toResponseDTO(Video video, Long currentUserId) {
         boolean liked = currentUserId != null && likeRepository.existsByUserIdAndVideoId(currentUserId, video.getId());
         String avatarUrl = video.getUploader().getProfile() != null
             ? video.getUploader().getProfile().getAvatarUrl() : null;

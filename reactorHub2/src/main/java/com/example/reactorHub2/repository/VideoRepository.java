@@ -19,7 +19,7 @@ public interface VideoRepository extends JpaRepository<Video, Long> {
 
     Page<Video> findByFlaggedTrueAndDeletedFalse(Pageable pageable);
 
-    @Query("SELECT v FROM Video v WHERE (v.title LIKE %:query% OR v.description LIKE %:query%) AND v.deleted = false AND v.published = true")
+    @Query("SELECT DISTINCT v FROM Video v LEFT JOIN v.tags t WHERE (LOWER(v.title) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(v.description) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(v.uploader.username) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(t) LIKE LOWER(CONCAT('%', :query, '%'))) AND v.deleted = false AND v.published = true")
     Page<Video> searchVideos(@Param("query") String query, Pageable pageable);
 
     @Query("SELECT v FROM Video v WHERE v.deleted = false AND v.published = true ORDER BY v.viewCount DESC")

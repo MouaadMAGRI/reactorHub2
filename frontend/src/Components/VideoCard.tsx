@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Video } from '../types';
-import { formatCount, formatDuration, timeAgo } from '../Utils/Constants';
+import { formatCount, formatDuration, timeAgo, resolveMediaUrl } from '../Utils/Constants';
 import './VideoCard.css';
 
 interface VideoCardProps {
@@ -9,7 +9,7 @@ interface VideoCardProps {
 }
 
 export const VideoCard = ({ video, layout = 'grid' }: VideoCardProps) => {
-  const thumbnail = video.thumbnailUrl || `https://picsum.photos/seed/${video.id}/480/270`;
+  const thumbnail = resolveMediaUrl(video.thumbnailUrl) || `https://picsum.photos/seed/${video.id}/480/270`;
 
   return (
     <Link to={`/watch/${video.id}`} className={`video-card video-card--${layout}`}>

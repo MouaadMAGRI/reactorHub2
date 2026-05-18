@@ -14,11 +14,17 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  const isModerator = user?.role === 'ROLE_MODERATOR' || user?.role === 'ROLE_ADMIN';
+  const canUpload = user?.role === 'ROLE_MODERATOR' || user?.role === 'ROLE_ADMIN' || (user?.role === 'ROLE_REACTOR' && user?.verified);
+  const isAdmin = user?.role === 'ROLE_ADMIN' || user?.role === 'ROLE_MODERATOR';
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (search.trim()) navigate(`/search?q=${encodeURIComponent(search.trim())}`);
+  };
+
+  const handleLogout = () => {
+    onLogout();
+    navigate('/');
   };
 
   useEffect(() => {
@@ -53,7 +59,7 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
           <Link to="/trending" className="nav-link">Trending</Link>
           {user ? (
             <>
-              {isModerator && (
+              {canUpload && (
                 <Link to="/upload" className="btn btn-primary upload-btn">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
@@ -70,7 +76,10 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
                     <div className="dropdown-header">
                       <span className="dropdown-username">{user.username}</span>
                       <span className="tag" style={{ fontSize: '11px' }}>
-                        {user.role === 'ROLE_ADMIN' ? '⚡ Admin' : user.role === 'ROLE_MODERATOR' ? '📹 Moderator' : '✓ User'}
+                        {user.role === 'ROLE_ADMIN' ? '⚡ Admin'
+                          : user.role === 'ROLE_MODERATOR' ? '📹 Moderator'
+                          : user.role === 'ROLE_REACTOR' ? (user.verified ? '🔥 Reactor' : '⌛ Reactor pending')
+                          : '✓ User'}
                       </span>
                     </div>
                     <div className="dropdown-divider"/>
@@ -78,14 +87,15 @@ export const Header = ({ user, onLogout }: HeaderProps) => {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                       My Channel
                     </Link>
-                    {isModerator && (
+                    {isAdmin && (
                       <Link to="/admin" className="dropdown-item admin-item" onClick={() => setMenuOpen(false)}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                         Dashboard
                       </Link>
                     )}
                     <div className="dropdown-divider"/>
-                    <button className="dropdown-item logout-item" onClick={onLogout}>
+                    
+                    <button className="dropdown-item logout-item" onClick={handleLogout}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                       Sign out
                     </button>
